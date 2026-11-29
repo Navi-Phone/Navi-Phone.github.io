@@ -38,8 +38,8 @@
     bottom: 0;
   }
   .acb-card {
-    width: 100vw;
-    max-width: 100vw;
+    width: 100%;
+    max-width: 100%;
     border-radius: 16px 16px 0 0;
   }
 }
@@ -175,4 +175,10 @@
 /* שיפורים נוספים */
 .acb-card * {
   box-sizing: border-box;
+}
+
+/* מובייל: מרווח תחתון מעל פס הבית של הטלפון */
+@media (max-width: 768px) {
+  .acb-card { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .acb-btn { flex: 1 1 0; }
 }

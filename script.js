@@ -55,3 +55,28 @@ function showSlides(n) {
 }
 // הפעלה ראשונית למקרה שחלק מהאלמנטים כבר נראים בעת הטעינה
 reveal();
+
+// --- תפריט מובייל ---
+(function () {
+    var header = document.querySelector('header');
+    var toggle = document.querySelector('.menu-toggle');
+    if (!header || !toggle) return;
+
+    function setOpen(open) {
+        header.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'סגירת התפריט' : 'פתיחת התפריט');
+    }
+
+    toggle.addEventListener('click', function () {
+        setOpen(!header.classList.contains('nav-open'));
+    });
+
+    // סגירה אחרי בחירת קישור או הקשה מחוץ לתפריט
+    header.querySelectorAll('.nav-links a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+    });
+    document.addEventListener('click', function (e) {
+        if (!header.contains(e.target)) setOpen(false);
+    });
+})();

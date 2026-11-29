@@ -62,6 +62,52 @@
             background-color: #fafafa; /* צבע רקע טיפה שונה להדגשה */
             border-top: 2px solid #eee; /* קו הפרדה עדין מהטבלה */
         }
+
+        /* מובייל: כל שורה בטבלה הופכת לכרטיס, וכל תא מקבל את שם העמודה שלו */
+        @media (max-width: 700px) {
+            body { margin: 10px; }
+            .table-wrap {
+                background: transparent;
+                box-shadow: none;
+                overflow: visible;
+            }
+            table { min-width: 0; }
+            thead { display: none; }
+            table, tbody, tr, td { display: block; width: 100%; }
+            tr {
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+                margin-bottom: 12px;
+                overflow: hidden;
+                border-top: 4px solid #0f9d58;
+            }
+            tr:hover { background: white; }
+            td {
+                border: none;
+                border-bottom: 1px solid #eee;
+                padding: 10px 14px;
+                display: flex;
+                gap: 12px;
+                overflow-wrap: anywhere;
+                box-sizing: border-box;
+            }
+            td:last-child { border-bottom: none; }
+            td.empty { display: none; }
+            td::before {
+                content: attr(data-label);
+                flex: 0 0 35%;
+                font-weight: 500;
+                color: #0b8048;
+            }
+            .footer-msg {
+                background: white;
+                border-radius: 10px;
+                border-top: none;
+                padding: 16px;
+                line-height: 1.6;
+            }
+        }
     </style>
 </head>
 <body>
@@ -100,14 +146,18 @@
                     }
                 }
 
+                const labels = Array.from(headRow.children).map(th => th.textContent);
+
                 rows.forEach(row => {
                     const tr = document.createElement('tr');
                     const cells = row.c; 
                     if (cells) {
-                        cells.forEach(cell => {
+                        cells.forEach((cell, i) => {
                             const td = document.createElement('td');
+                            td.setAttribute('data-label', labels[i] || '');
                             const val = (cell && cell.f) ? cell.f : (cell && cell.v !== null ? cell.v : '');
                             td.textContent = val;
+                            if (val === '' || val === null) td.classList.add('empty');
                             tr.appendChild(td);
                         });
                         bodyRows.appendChild(tr);

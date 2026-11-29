@@ -564,3 +564,185 @@ footer {
 }
 
 
+
+/* =====================================================
+   התאמה למובייל
+   ===================================================== */
+
+/* שורות הרשתות במפרט (היו בסגנון מוטבע) */
+.net-row {
+    display: flex;
+    flex-direction: row;
+    border-bottom: 1px solid #ddd;
+    padding: 5px 0;
+}
+.net-row:last-child {
+    border-bottom: none;
+}
+.net-name {
+    font-weight: bold;
+    direction: rtl;
+    padding-left: 10px;
+    flex-shrink: 0;
+}
+.net-bands {
+    direction: ltr;
+    text-align: left;
+    flex-grow: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* כפתור ההמבורגר: מוסתר בדסקטופ */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+header.nav-open .menu-toggle span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+header.nav-open .menu-toggle span:nth-child(2) { opacity: 0; }
+header.nav-open .menu-toggle span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+.cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+@media (max-width: 991px) {
+    .cta-buttons { justify-content: center; }
+}
+
+/* מסכים צרים מ-768: תפריט נפתח */
+@media (max-width: 767px) {
+    header {
+        padding: 0.6rem 4%;
+        gap: 0.5rem;
+    }
+    .logo { margin-left: auto; }
+    .logo img { height: 32px; }
+
+    .cta-button-small {
+        padding: 0.45rem 0.8rem;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .menu-toggle { display: flex; order: 3; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        background-color: var(--white);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        border-top: 1px solid #eee;
+    }
+    header.nav-open .nav-links { display: flex; }
+    .nav-links a {
+        padding: 0.9rem 5%;
+        font-weight: 500;
+        border-bottom: 1px solid #f1f1f1;
+    }
+    .nav-links a:active { color: var(--accent-color); }
+
+    /* קפיצה לעוגן לא תסתתר מתחת לכותרת הדביקה */
+    section[id], footer[id] { scroll-margin-top: 64px; }
+
+    /* חלק עליון */
+    .hero {
+        min-height: auto;
+        padding: 2rem 5% 2.5rem;
+    }
+    .hero h1 { font-size: 2rem; }
+    .hero-image img { max-width: 260px; }
+    .questions-container {
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .questions-container p { font-size: 1.05rem; margin-bottom: 0.6rem; }
+    .questions-container .highlight-row { font-size: 1.3rem; }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+    }
+    .cta-main {
+        padding: 0.9rem 1.5rem;
+        font-size: 1.1rem;
+        text-align: center;
+    }
+
+    /* כותרות ויתרונות */
+    .features, .gallery-section, .specs { padding: 2.5rem 5%; }
+    .section-title { font-size: 1.6rem; margin-bottom: 2rem; }
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .feature-card { padding: 1.5rem 1.2rem; }
+    .icon-wrapper { height: 70px; }
+    .card-title { min-height: 0; }
+
+    /* גלריה */
+    .carousel-slide img { height: 260px; }
+    .prev, .next { padding: 10px 12px; font-size: 20px; margin-top: -20px; }
+    .dot { height: 12px; width: 12px; margin: 0 5px; }
+
+    /* מה בחבילה: הכפתורים נכנסים לזרימה הרגילה במקום לרחף על הגבול */
+    #pack { margin-bottom: 0; }
+    .overlapping-buttons {
+        position: static;
+        transform: none;
+        order: -1; /* בתוך column-reverse זה אומר: הכי למטה */
+        flex-direction: column;
+        width: 100%;
+        gap: 0.8rem;
+        margin-top: 2rem;
+    }
+    .overlapping-buttons .cta-main {
+        width: 100%;
+        padding: 0.9rem 1rem;
+        font-size: 1rem;
+        white-space: normal;
+    }
+
+    /* מפרט: תווית מעל הערך */
+    .spec-row {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.9rem 1rem;
+    }
+    .spec-label, .spec-value { width: 100%; }
+    .net-row { flex-direction: column; }
+    .net-name { padding-left: 0; }
+
+    /* תחתית */
+    footer { padding: 2.5rem 5%; }
+    .contact-info { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .contact-phone { display: inline-block; padding: 0.4rem 0; }
+}
+
+/* במכשירי מגע אין ריחוף: לא משאירים אלמנטים "תקועים" למעלה אחרי הקשה */
+@media (hover: none) {
+    .feature-card:hover,
+    .cta-main:hover,
+    .overlapping-buttons .cta-main:hover { transform: none; }
+}

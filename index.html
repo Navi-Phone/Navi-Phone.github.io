@@ -18,7 +18,10 @@
         <div class="logo">
             <img src="./images/logo.jpeg" alt="NAVI Logo">
         </div>
-        <nav class="nav-links">
+        <button class="menu-toggle" type="button" aria-label="פתיחת התפריט" aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="main-nav">
             <a href="#features">למה NAVI?</a>
             <a href="#gallery">גלריה</a>
             <a href="#pack">מה בחבילה?</a>
@@ -280,28 +283,28 @@
             <div class="spec-row">
                 <div class="spec-label">רשתות</div>
                     <div class="spec-value">
-                        <div style="display: flex; flex-direction: row; border-bottom: 1px solid #ddd; padding: 5px 0;">
-                            <div style="font-weight: bold; direction: rtl; padding-left: 10px; flex-shrink: 0;">
+                        <div class="net-row">
+                            <div class="net-name">
                                 <span dir="ltr">2G (GSM)</span>:
                             </div>
-                            <div style="direction: ltr; text-align: left; flex-grow: 1;">
+                            <div class="net-bands">
                             GSM 850, GSM 900, DCS 1800, PCS 1900
                             </div>
                         </div>
-                        <div style="display: flex; flex-direction: row; border-bottom: 1px solid #ddd; padding: 5px 0;">
-                            <div style="font-weight: bold; direction: rtl; padding-left: 10px; flex-shrink: 0;">
+                        <div class="net-row">
+                            <div class="net-name">
                                 <span dir="ltr">3G (WCDMA / UMTS)</span>:
                             </div>
-                            <div style="direction: ltr; text-align: left; flex-grow: 1;">
+                            <div class="net-bands">
                                 Band 1 (2100 MHz), Band 2 (1900 MHz), Band 5 (850 MHz), Band 8 (900 MHz)
                             </div>
                         </div>
 
-                        <div style="display: flex; flex-direction: row; padding: 5px 0;">
-                            <div style="font-weight: bold; direction: rtl; padding-left: 10px; flex-shrink: 0;">
+                        <div class="net-row">
+                            <div class="net-name">
                                 <span dir="ltr">4G (LTE)</span>:
                             </div>
-                            <div style="direction: ltr; text-align: left; flex-grow: 1;">
+                            <div class="net-bands">
                                 Band 1 (2100 MHz), Band 2 (1900 MHz), Band 3 (1800 MHz), Band 4 (AWS 1700/2100 MHz), Band 5 (850 MHz), Band 7 (2600 MHz), Band 8 (900 MHz), Band 12 (700 MHz), Band 13 (700 MHz), Band 17 (700 MHz), Band 20 (800 MHz), Band 25 (1900 MHz), Band 26 (850 MHz), Band 28 (700 MHz), Band 66 (AWS-3), Band 71 (600 MHz)
                             </div>
                         </div>
